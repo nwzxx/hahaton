@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Кутидзе И.А.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Страница авторизации -->
+    <div id="auth-page" class="auth-container">
+       
+
+        <!-- Форма входа -->
+        <form id="login-form" class="auth-form active">
+            <h2>Вход в админ-панель</h2>
+            <div class="form-group">
+                <label for="login-username">Логин</label>
+                <input type="text" id="login-username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+    </div>
+
+    <!-- Админ-панель -->
+    <div id="admin-panel" class="admin-container" style="display: none;">
+        <!-- Сайдбар -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-user-shield"></i> Админ-панель</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Главная</span>
+                    </li>
+                    <li class="menu-item" data-section="certificates">
+                        <i class="fas fa-certificate"></i>
+                        <span>Сертификаты</span>
+                    </li>
+                    <li class="menu-item" data-section="gallery">
+                        <i class="fas fa-images"></i>
+                        <span>Фотогалерея</span>
+                    </li>
+                    <li class="menu-item" data-section="feedback">
+                        <i class="fas fa-comment-alt"></i>
+                        <span>Отзывы</span>
+                    </li>
+                    <li class="menu-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Настройки</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <header class="admin-header">
+                <h1 id="admin-greeting">Добро пожаловать</h1>
+                <button id="logout-btn" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
+            </header>
+
+            <!-- Дашборд -->
+            <section id="dashboard-section" class="admin-section">
+                <h2><i class="fas fa-tachometer-alt"></i> Статистика</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3 id="certificates-count">0</h3>
+                        <p>Сертификатов</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-red">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h3 id="photos-count">0</h3>
+                        <p>Фотографий</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-red">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <h3 id="feedback-count">0</h3>
+                        <p>Отзывов</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Управление сертификатами -->
+            <section id="certificates-section" class="admin-section" style="display: none;">
+                <h2><i class="fas fa-certificate"></i> Управление сертификатами</h2>
+
+                <div class="form-group">
+                    <label>Изображение сертификата</label>
+                    <div class="file-upload" id="cert-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Перетащите изображение или кликните для выбора</p>
+                        <input type="file" id="cert-file" accept="image/*">
+                        <div id="cert-preview" class="preview-container"></div>
+                    </div>
+                </div>
+
+                <button id="add-certificate" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить сертификат
+                </button>
+
+                <div class="table-container">
+                    <h3>Список сертификатов</h3>
+                    <div class="table-responsive">
+                        <table id="certificates-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Изображение</th>
+                                    <th>Название</th>
+                                    <th>Дата добавления</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Данные будут загружаться через JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Управление фотогалереей -->
+            <section id="gallery-section" class="admin-section" style="display: none;">
+                <h2><i class="fas fa-gallery"></i> Управление галереей</h2>
+
+                <div class="form-group">
+                    <label>Изображение</label>
+                    <div class="file-upload" id="gallery-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Перетащите изображение или кликните для выбора</p>
+                        <input type="file" id="gallery-file" accept="image/*">
+                        <div id="gallery-preview" class="preview-container"></div>
+                    </div>
+                </div>
+
+                <button id="add-gallery" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить фото
+                </button>
+
+                <div class="table-container">
+                    <h3>Список фото</h3>
+                    <div class="table-responsive">
+                        <table id="gallery-table" class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Изображение</th>
+                                    <th>Название</th>
+                                    <th>Дата добавления</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Данные будут загружаться через JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+<section id="feedback-section" class="admin-section" style="display: none;">
+    <h2><i class="fas fa-comment-alt"></i> Управление отзывами</h2>
+    
+    <div class="table-container">
+        <h3>Отзывы на модерации</h3>
+        <div class="table-responsive">
+            <table id="moderation-feedback-table" class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Текст отзыва</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Данные будут загружаться через JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="table-container" style="margin-top: 30px;">
+        <h3>Одобренные отзывы</h3>
+        <div class="table-responsive">
+            <table id="published-feedback-table" class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Текст отзыва</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Данные будут загружаться через JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+
+            <!-- Настройки -->
+            <section id="settings-section" class="admin-section" style="display: none;">
+                <h2><i class="fas fa-cog"></i> Настройки аккаунта</h2>
+                <form id="change-password-form" class="change-password-form">
+    <div class="form-group">
+        <label for="current-password">Старый пароль</label>
+        <input type="password" id="current-password" required minlength="6" autocomplete="current-password">
+    </div>
+    <div class="form-group">
+        <label for="new-password">Новый пароль</label>
+        <input type="password" id="new-password" required minlength="6" autocomplete="new-password">
+    </div>
+    <div class="form-group">
+        <label for="confirm-password">Повторите новый пароль</label>
+        <input type="password" id="confirm-password" required minlength="6" autocomplete="new-password">
+    </div>
+    <button type="submit" class="btn btn-primary">Сменить пароль</button>
+    <div id="change-password-message" style="margin-top: 10px;"></div>
+</form>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/certificates.js"></script>
+    <script type="module" src="js/gallery.js"></script>
+    <script type="module" src="js/feedback.js"></script>
+</body>
+</html>
